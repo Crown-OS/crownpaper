@@ -71,6 +71,24 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_portrait_screen_and_the_shader_crop_the_same_zoomed_region() {
+        let image = Size::new(4000, 2000);
+        let screen = Size::new(1000, 2000);
+        let crop = cover_crop(image, screen, 2.0);
+        assert_eq!(
+            crop,
+            Crop {
+                x: 1750.0,
+                y: 500.0,
+                width: 500.0,
+                height: 1000.0
+            }
+        );
+        assert_eq!(cover_uv_map(image, screen, 2.0), [0.125, 0.5, 0.4375, 0.25]);
+        assert_eq!(cover_size(image, screen), image);
+    }
+
+    #[test]
     fn cover_size_shrinks_to_the_binding_axis() {
         let screen = Size::new(1920, 1080);
         assert_eq!(
